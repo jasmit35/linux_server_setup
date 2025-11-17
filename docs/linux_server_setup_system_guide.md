@@ -33,18 +33,20 @@ sudo raspi-config
 1 -> S9 Firefox browser
     
 3 -> I1 Enable ssh
-3 -> I3 Enable VNC
+3 -> I3 Enable VNC (olny destop install, not lite version)
 
-5 -> L1 EN_US.utf8
+5 -> L1 en_US.utf8
 5 -> L2 US / Central
 5 -> L4 US
 
 6 -> A1 Expand the file system
 6 -> A2 Enable predictable interface names
-6 -> A12 VPU sleep mode
-```
+6 -> A11 VPU sleep mode
+``` 
 
 Reboot to ensure all good.
+
+
 
 ## All Servers
 
@@ -93,13 +95,16 @@ On enki:
 
 ```
 cd /Users/jeff/devl/other_computer_projects/ansible
-make PLAYBOOK=apt_upgrade.yaml HOSTS=babyblue02, run-on-hosts
+make PLAYBOOK=apt_upgrade.yaml HOSTS=babyblue04, check
+
 ```
+#  jasmit babyblue04 is here
 
 ### Set up the encrypted storage
 
 Follow my "SecureStorage - System Guide" to set it up.
 
+#  jasmit babyblue01 is here
 #  jasmit babyblue02 is here
 
 
