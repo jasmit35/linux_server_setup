@@ -7,7 +7,7 @@
 
   tasks:
 
-- name: Mount NFS Share
+  - name: Mount NFS Share
   ansible.posix.mount:
     src: nfs-server:/path/to/share
     path: /mnt/mountpoint
