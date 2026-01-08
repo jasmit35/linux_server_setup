@@ -1,0 +1,27 @@
+---
+
+- name: Set up standard mount to NFS storage on Synology 
+  become: true
+  gather_facts: false
+  hosts: '{{ HOSTS }}'
+
+  tasks:
+
+- name: Mount NFS Share
+  ansible.posix.mount:
+    src: nfs-server:/path/to/share
+    path: /mnt/mountpoint
+    fstype: nfs
+    opts: rw
+    state: mounted
+
+- name: Configure automount for NFS
+  lineinfile:
+    path: /etc/auto.master
+    line: "/mnt /etc/auto.nfs"
+
+
+    #  Sample use:
+    #  make PLAYBOOK=apt_upgrade.yaml HOSTS=prod_swarm, run-on-hosts
+
+...
