@@ -103,6 +103,16 @@ Follow my "SecureStorage - System Guide" to set it up.
 ### Setup NFS storage to Synology
 
 
+## Appendix A - Bugs 
+
+## Appendix B - New Features
+
+### In progress
+
+#### 2026.0.2 NFS Client
+Add a new ansible role to set the server up with NFS access to Synology.
+
+
 
 
 
