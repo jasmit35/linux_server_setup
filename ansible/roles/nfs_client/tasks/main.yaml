@@ -3,13 +3,12 @@
 - name: Set up standard mount to NFS storage on Synology
   become: true
   gather_facts: false
-  hosts: '{{ HOSTS }}'
 
   tasks:
 
     - name: Mount NFS Share
       ansible.posix.mount:
-        src: 192.168.1.50:/volume4/NFSStorage
+        src: "{{ nfs_source }}" 
         path: /mnt/nfs_storage
         fstype: nfs
         opts: rw
@@ -20,8 +19,5 @@
         path: /etc/auto_master
         line: "/mnt/nfs_storage /etc/auto.nfs"
 
-
-#  Sample use:
-#  make PLAYBOOK=nfs_storage.yaml HOSTS=babyblue01, run-on-hosts
 
 ...

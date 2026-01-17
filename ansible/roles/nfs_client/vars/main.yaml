@@ -1,0 +1,5 @@
+---
+
+# vars file for nfs_client
+
+nfs_source = synology:/volume4/NFSStorage
