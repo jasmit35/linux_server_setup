@@ -1,0 +1,15 @@
+---
+
+#  linux_server_setup.yaml
+
+- hosts: test-swarm
+
+  roles:
+    - role: nfs_client
+      vars:
+        fred_name: fred
+
+
+#  ansible-playbook playbooks/linux_server_setup.yaml
+
+...
