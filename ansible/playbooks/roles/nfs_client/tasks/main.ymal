@@ -1,0 +1,17 @@
+---
+# Task to setup
+
+- name: Mount NFS Share
+  ansible.posix.mount:
+    src: synology:/volume4/NFSStorage
+    path: /mnt/nfs_storage
+    fstype: nfs
+    opts: rw,nconnect=16,nfsvers=3,tcp,hard,intr,timeo=600,retrans=2,rsize=524288,wsize=524288
+    state: mounted
+
+# - name: Configure automount for NFS
+#  lineinfile:
+#    path: /etc/auto_master
+#    line: "/mnt/nfs_storage /etc/auto.nfs"
+
+...

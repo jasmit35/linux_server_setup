@@ -2,14 +2,22 @@
 
 #  linux_server_setup.yaml
 
-- hosts: test-swarm
+- hosts: test_swarm 
+  become: true
 
   roles:
+
+    - role: network_config
+      tags:
+        - network
+
     - role: nfs_client
-      vars:
-        fred_name: fred
+      tags:
+        - nfs 
 
 
+#  Examples
 #  ansible-playbook playbooks/linux_server_setup.yaml
+#  ansible-playbook playbooks/linux_server_setup.yaml --tags nfs
 
 ...
