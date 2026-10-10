@@ -1,0 +1,39 @@
+---
+
+- name: Remove a physical device used with LVM 
+  become: true
+  gather_facts: true
+  hosts: '{{ HOSTS }}'
+
+  vars:
+    #  Varables needed in multiple playbooks are in host_vars file.
+
+
+    #  Variables only needed for this playbook are declared here.
+
+
+  tasks:
+    - name: Unmount the logical volume, remove fstab entry
+      ansible.posix.mount:
+        path: '{{ shared_storage.mnt_mount_point }}'
+        boot: true
+        state: absent
+
+    - name: Remove the logical volume 
+      community.general.lvol:
+        vg: '{{ shared_storage.volume_group }}'
+        lv: '{{ shared_storage.logical_volume }}'
+        state: absent
+        force: true
+    
+    - name: Remove the volume group 
+      community.general.lvg: 
+        vg: "{{ shared_storage.volume_group }}"
+        state: absent
+        force: true
+    
+
+    #  Sample use
+    #  sudo ansible-playbook playbooks/remove_pv.yaml -e HOSTS=meraki --ask-become-pass
+
+...
