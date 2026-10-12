@@ -3,6 +3,16 @@
 #
 #==========================================================================================
 
+create-shared-storage:
+	sudo ansible-playbook playbooks/create_shared_storage.yaml -e HOSTS=meraki --ask-become-pass
+
+#==========================================================================================
+
+remove-shared-storage:
+	sudo ansible-playbook playbooks/remove_shared_storage.yaml -e HOSTS=meraki --ask-become-pass
+
+#==========================================================================================
+
 .PHONY: yaml-lint
 yaml-lint:
 	printf "\n🚀    Performing yaml linting on ${PLAYBOOK}...\n"

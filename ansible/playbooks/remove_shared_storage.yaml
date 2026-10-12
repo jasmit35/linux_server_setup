@@ -1,8 +1,8 @@
 ---
 
-- name: Remove a physical device used with LVM 
-  become: true
-  gather_facts: true
+- name: Remove a logical volume used for shared_storage
+  become: true 
+  gather_facts: false
   hosts: '{{ HOSTS }}'
 
   vars:
@@ -13,11 +13,13 @@
 
 
   tasks:
+
     - name: Unmount the logical volume, remove fstab entry
       ansible.posix.mount:
-        path: '{{ shared_storage.mnt_mount_point }}'
+        path: '{{ shared_storage.lv_mount_point }}'
         boot: true
         state: absent
+
 
     - name: Remove the logical volume 
       community.general.lvol:
@@ -25,12 +27,14 @@
         lv: '{{ shared_storage.logical_volume }}'
         state: absent
         force: true
-    
-    - name: Remove the volume group 
-      community.general.lvg: 
-        vg: "{{ shared_storage.volume_group }}"
-        state: absent
-        force: true
+
+
+    #  I no longer remove volume groups    
+    #  - name: Remove the volume group 
+    #    community.general.lvg: 
+    #      vg: "{{ shared_storage.volume_group }}"
+    #      state: absent
+    #      force: true
     
 
     #  Sample use

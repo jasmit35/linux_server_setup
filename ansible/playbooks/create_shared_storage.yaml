@@ -15,32 +15,35 @@
       ansible.builtin.apt:
         name: lvm2
         state: present
+
     
-    - name: Create the volume group
-      community.general.lvg: 
-        pvs: '{{ shared_storage.physical_device }}'
-        pvresize: 'true'
-        vg: '{{ shared_storage.volume_group }}' 
-    
-    - name: Create the first logical volume 
+    - name: Create the logical volume 
       community.general.lvol:
         vg: '{{ shared_storage.volume_group }}'
         lv: '{{ shared_storage.logical_volume }}'
         size:  '1024G'
+
     
     - name: Create an ext4 filesystem on the logical volume
       community.general.filesystem:
         fstype: 'ext4'
-        dev: '{{ shared_storage.lv_mount_point }}'
+        dev: '{{ shared_storage.lv_device }}'
+
 
     - name: Mount logical volume on mount point, add fstab entry
       ansible.posix.mount:
-        src:    '{{ shared_storage.lv_mount_point }}'
-        path: '{{ shared_storage.mnt_mount_point }}'
+        src:  '{{ shared_storage.lv_device }}'
+        path: '{{ shared_storage.lv_mount_point }}'
         boot: true
         opts: 'defaults,noatime'
         fstype: 'ext4'
         state:  'mounted'
+    
+    #  - name: Create the volume group
+    #    community.general.lvg: 
+    #      pvs: '{{ shared_storage.physical_device }}'
+    #      pvresize: 'true'
+    #      vg: '{{ shared_storage.volume_group }}' 
 
     #  Sample use
     #  sudo ansible-playbook playbooks/create_pv.yaml -e HOSTS=meraki --ask-become-pass
