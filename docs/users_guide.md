@@ -1,4 +1,4 @@
-# Linux Server Setup - User's Guide
+# Linux Server Setup - User\'s Guide
 
 ## Hardware specific setup
 
@@ -6,7 +6,7 @@
 
 Select an SD card to use.
 
-Label it and add it to the document ~/Computing/Storage/SD Catalog.
+Label it and add it to the document \~/Computing/Storage/SD Catalog.
 
 Use the Raspberry Pi Imager software on enki to install the latest Raspberry OS onto the seleted SD card. Select either the lite image or the full install which ever is more approrate.
 
@@ -26,21 +26,21 @@ Note that the options sometimes change from release to release so use the follow
 
 ```
 sudo raspi-config
-8 -> Update raspi-config
+8  Update raspi-config
 
-1 -> S5 Boot to command line
-1 -> S9 Firefox browser
+1  S5 Boot to command line
+1  S9 Firefox browser
     
-3 -> I1 Enable ssh
-3 -> I3 Enable VNC (olny destop install, not lite version)
+3  I1 Enable ssh
+3  I3 Enable VNC (olny destop install, not lite version)
 
-5 -> L1 en_US.utf8
-5 -> L2 US / Central
-5 -> L4 US
+5  L1 en_US.utf8
+5  L2 US / Central
+5  L4 US
 
-6 -> A1 Expand the file system
-6 -> A2 Enable predictable interface names
-6 -> A12 VPU sleep mode
+6  A1 Expand the file system
+6  A2 Enable predictable interface names
+6  A12 VPU sleep mode
 ```
 
 Reboot to ensure all good.
@@ -71,7 +71,7 @@ Search domains
  
 [x] Require IP v4 .......
 
-═ IPv6 CONFIGURATION <Disabled>
+- IPv6 CONFIGURATION <Disabled>
 
 [X] Automatically connect
 [X] Available to all users
@@ -79,7 +79,7 @@ Search domains
 
 Reboot to ensure we are still good.
 
-Check the IP to make sure it's correct.
+Check the IP to make sure it\'s correct.
 
 ```
 ip a
@@ -91,11 +91,6 @@ ip a
 ```
 sudo apt update && sudo apt full-upgrade
 ```
-
-### Set up the encrypted storage
-
-Follow my "SecureStorage - System Guide" to set it up.
-
 
 ### Boot from USB
 
@@ -121,13 +116,6 @@ Set the boot order to prioritize USB. For example, use 0xf41 to try USB first, t
 
 Use the Raspberry Pi Imager tool to write the OS image to your USB drive. Ensure the USB drive is connected to a USB 3 port on the Raspberry Pi 5 for optimal performance.
 
-#### Enable maximum power to the USB.
-
-Edit the file /boot/firmware/config.txt and add the following line.
-
-```
-usb_max_current_enable=1
-```
 
 #### Boot from USB
 
@@ -136,5 +124,43 @@ Remove any microSD card from the Raspberry Pi 5. Connect the prepared USB drive 
 If configured correctly, the Raspberry Pi 5 should boot from the USB drive.
 
 
+## Shared storage setup
 
-``
+### Ansible
+
+I use Ansible playbooks to set up the storage. You need to create a host_vars file for the host so that Ansible knows the specifics for the server.
+
+#### Host variables setup
+
+The varables are stored in the inventory of the \"ansible\" application. Go there, select an existing servers data and copy it for the new server.
+
+```
+cd /Users/jeff/devl/other_computer_projects/ansible/inventory/host_vars
+mkdir <server name>
+cd <server name>
+cp ../babyblue01/main.yaml . 
+
+```
+
+Edit the new main.yaml file to set the correct values for the new server.
+Switch back to this project\'s ansible directory. Edit the file to set correct values for the Makefile.
+
+
+```
+cd /Users/jeff/devl/computer_server_projects/linux_server_setup/ansible
+vi Makefile_env
+
+```
+
+Use the \"make\" option to create the storage.
+
+```
+make create_shared_storage
+```
+
+
+### Set up the encrypted storage
+
+Follow my \"Secure Storage - System Guide\" to set it up.
+
+

@@ -1,6 +1,6 @@
 ---
 
-- name: Create /mnt_shared_storage using a logical volume
+- name: Create /mnt/shared_storage using a logical volume
   become: true
   gather_facts: true
   hosts: '{{ HOSTS }}'
@@ -17,11 +17,18 @@
         state: present
 
     
+    - name: Create the volume group
+      community.general.lvg: 
+        pvs: '{{ shared_storage.physical_device }}'
+        pvresize: 'true'
+        vg: '{{ shared_storage.volume_group }}' 
+
+    
     - name: Create the logical volume 
       community.general.lvol:
         vg: '{{ shared_storage.volume_group }}'
         lv: '{{ shared_storage.logical_volume }}'
-        size:  '1024G'
+        size: '{{ shared_storage.lv_size }}'
 
     
     - name: Create an ext4 filesystem on the logical volume
@@ -35,17 +42,14 @@
         src:  '{{ shared_storage.lv_device }}'
         path: '{{ shared_storage.lv_mount_point }}'
         boot: true
-        opts: 'defaults,noatime'
         fstype: 'ext4'
+        opts: 'defaults,nofail'
+        passno: '2'
         state:  'mounted'
-    
-    #  - name: Create the volume group
-    #    community.general.lvg: 
-    #      pvs: '{{ shared_storage.physical_device }}'
-    #      pvresize: 'true'
-    #      vg: '{{ shared_storage.volume_group }}' 
+
 
     #  Sample use
-    #  sudo ansible-playbook playbooks/create_pv.yaml -e HOSTS=meraki --ask-become-pass
+    #  sudo ansible-playbook playbooks/create_pv.yaml -e HOSTS=meraki 
+    #  make create_shared_storage
 
 ...

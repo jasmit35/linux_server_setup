@@ -17,8 +17,12 @@
     - name: Unmount the logical volume, remove fstab entry
       ansible.posix.mount:
         path: '{{ shared_storage.lv_mount_point }}'
+        state: unmounted 
         boot: true
-        state: absent
+      register: result
+      retries: 5
+      delay: 60
+      until: result is not failed
 
 
     - name: Remove the logical volume 
