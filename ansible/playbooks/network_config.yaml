@@ -1,0 +1,29 @@
+---
+
+- name: Create the /etc/hosts file
+  become: true
+  gather_facts: true
+  hosts: '{{ HOSTS }}'
+
+  vars:
+    #  Varables needed in multiple playbooks are in the host_vars file.
+
+    #  Variables only needed for this playbook are declared here.
+
+  tasks:
+
+  - name: Deploy
+    ansible.builtin.template:
+      backup: true
+      src:    ../templates/etc_hosts.j2
+      dest:   /etc/hosts
+      owner:  root
+      group:  root
+      mode:   0644
+
+
+    #  Sample use
+    #  sudo ansible-playbook playbooks/network_config.yaml -e HOSTS=meraki
+    #  make network_config
+
+...

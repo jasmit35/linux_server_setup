@@ -1,0 +1,28 @@
+---
+
+- name: Set up the server with an NFS connection to Synology
+  become: true
+  gather_facts: true
+  hosts: '{{ HOSTS }}'
+
+  vars:
+    #  Varables needed in multiple playbooks are in the host_vars file.
+
+    #  Variables only needed for this playbook are declared here.
+
+  tasks:
+
+  - name: Mount NFS Share
+    ansible.posix.mount:
+      src: 192.168.1.50:/volume4/NFSStorage
+      path: /mnt/nfs_storage
+      fstype: nfs
+      opts: rw,nconnect=16,nfsvers=3,tcp,hard,intr,timeo=600,retrans=2,rsize=524288,wsize=524288
+      state: mounted
+
+  - name: Configure automount for NFS
+    lineinfile:
+      path: /etc/auto_master
+      line: "/mnt/nfs_storage /etc/auto.nfs"
+
+...

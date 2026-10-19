@@ -134,8 +134,8 @@ I use Ansible playbooks to set up the storage. You need to create a host_vars fi
 
 The varables are stored in the inventory of the \"ansible\" application. Go there, select an existing servers data and copy it for the new server.
 
-```
-cd /Users/jeff/devl/other_computer_projects/ansible/inventory/host_vars
+```bash
+cd /Users/jeff/devl/computer_server_projects/linux_server_setup/ansible/inventory/host_vars
 mkdir <server name>
 cd <server name>
 cp ../babyblue01/main.yaml . 
@@ -162,5 +162,19 @@ make create_shared_storage
 ### Set up the encrypted storage
 
 Follow my \"Secure Storage - System Guide\" to set it up.
+
+### Setup NFS storage 
+
+This section sets up NFS to the shared storage on Synology. I use two playbooks from the "Linux Server Setup" project to accomplish this.
+
+```bash
+cd /Users/jeff/devl/computer_server_projects/linux_server_setup/ansible
+vi Makefile_env
+make network_config
+make nfs_client
+```
+
+
+
 
 

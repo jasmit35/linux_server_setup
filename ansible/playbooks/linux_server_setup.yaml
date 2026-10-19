@@ -8,12 +8,12 @@
   roles:
 
     - role: network_config
-      tags:
-        - network
+    #    tags:
+    #      - network
 
     - role: nfs_client
-      tags:
-        - nfs 
+    #    tags:
+    #      - nfs 
 
 
 #  Examples

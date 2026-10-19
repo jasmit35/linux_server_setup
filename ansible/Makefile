@@ -32,6 +32,23 @@ create_shared_storage: ## Create shared storage
 remove_shared_storage: ## Remove shared storage
 	sudo ansible-playbook playbooks/remove_shared_storage.yaml -e HOSTS=${hosts}
 
+#-------------------------------------------------------------------------------
+
+linus_server_setup: ## Set up /etc/hosts and the NFS link to the shared storage on Synology
+	sudo ansible-playbook playbooks/linux_server_setup.yaml -e HOSTS=${hosts}
+
+#-------------------------------------------------------------------------------
+
+network_config: ## Set up /etc/hosts 
+	sudo ansible-playbook playbooks/network_config.yaml -e HOSTS=${hosts}
+
+#-------------------------------------------------------------------------------
+
+nfs_client: ## Set up NFS 
+	sudo ansible-playbook playbooks/nfs_client.yaml -e HOSTS=${hosts}
+
+#-------------------------------------------------------------------------------
+
 .PHONY: generate_docs
 generate_docs: ## Use the Markdown to generate the HTML and PDF documentation
 	@echo "🚀 Generating documentation..."

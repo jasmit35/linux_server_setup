@@ -6,23 +6,18 @@
   hosts: '{{ HOSTS }}'
 
   vars:
-    #  Varables needed in multiple playbooks are in host_vars file.
-
-
-    #  Variables only needed for this playbook are declared here.
 
 
   tasks:
 
     - name: Unmount the logical volume, remove fstab entry
       ansible.posix.mount:
-        path: '{{ shared_storage.lv_mount_point }}'
+        path:  '{{ shared_storage.lv_mount_point }}'
         state: unmounted 
-        boot: true
       register: result
-      retries: 5
-      delay: 60
-      until: result is not failed
+      retries:  5
+      delay:    60
+      until:    result is not failed
 
 
     - name: Remove the logical volume 
