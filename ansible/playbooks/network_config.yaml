@@ -1,5 +1,4 @@
 ---
-
 - name: Create the /etc/hosts file
   become: true
   gather_facts: true
@@ -22,8 +21,8 @@
       mode:   0644
 
 
-    #  Sample use
-    #  sudo ansible-playbook playbooks/network_config.yaml -e HOSTS=meraki
-    #  make network_config
+  #  Sample use
+  #  sudo ansible-playbook playbooks/network_config.yaml -e HOSTS=meraki
+  #  make network_config
 
 ...

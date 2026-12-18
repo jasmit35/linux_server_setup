@@ -8,14 +8,14 @@ Select an SD card to use.
 
 Label it and add it to the document \~/Computing/Storage/SD Catalog.
 
-Use the Raspberry Pi Imager software on enki to install the latest Raspberry OS onto the seleted SD card. Select either the lite image or the full install which ever is more approrate.
+Use the Raspberry Pi Imager software on enki to install the latest Raspberry OS onto the selected SD card. Select either the lite image or the full install which ever is more appropriate.
 
 
 ### Finish configuring the SD card
 
 Mount the card in the PI then power it up.
 
-Allow it to reboot a few times, eventually ariving at the login prompt.
+Allow it to reboot a few times, eventually arriving at the login prompt.
 
 Login with the account created in the previous step.
 
@@ -112,7 +112,7 @@ sudo -E rpi-eeprom-config --edit
 
 Set the boot order to prioritize USB. For example, use 0xf41 to try USB first, then SD card.
 
-#### Create a bootable USB drive with Raspberry Pi OS
+#### Create a boot-able USB drive with Raspberry Pi OS
 
 Use the Raspberry Pi Imager tool to write the OS image to your USB drive. Ensure the USB drive is connected to a USB 3 port on the Raspberry Pi 5 for optimal performance.
 
@@ -132,7 +132,7 @@ I use Ansible playbooks to set up the storage. You need to create a host_vars fi
 
 #### Host variables setup
 
-The varables are stored in the inventory of the \"ansible\" application. Go there, select an existing servers data and copy it for the new server.
+The variables are stored in the inventory of the \"ansible\" application. Go there, select an existing servers data and copy it for the new server.
 
 ```bash
 cd /Users/jeff/devl/computer_server_projects/linux_server_setup/ansible/inventory/host_vars
@@ -168,11 +168,78 @@ Follow my \"Secure Storage - System Guide\" to set it up.
 This section sets up NFS to the shared storage on Synology. I use two playbooks from the "Linux Server Setup" project to accomplish this.
 
 ```bash
-cd /Users/jeff/devl/computer_server_projects/linux_server_setup/ansible
+cd /Users/jeff/devl/other_computer_projects/linux_server_setup/ansible
 vi Makefile_env
 make network_config
 make nfs_client
 ```
+
+## Virtual disk setup
+
+## Caution! this will entirely erase a hard disk! You have been warned!
+
+Use the 'lsblk' command to get the name for the new device. The save it in an environment variable for latter use.
+
+```zsh
+lsblk
+.
+sdb                      8:16   0  4.5T  0 disk
+.
+export JAS_NEW_DEVICE='/dev/sdb'
+```
+
+Create a new tempory volume label on the device:
+
+```zsh
+sudo parted ${JAS_NEW_DEVICE} mklabel gpt
+```
+
+Use pvcreate to tell the virtualization system (lvm2) about the new device. It should prompt you to delete any 'signitures' it finds on the device. Reply 'Y' to all of them.
+
+```zsh
+sudo pvcreate ${JAS_NEW_DEVICE} 
+sudo pvs
+```
+
+Now add the physical device to a new volume group:
+
+```zsh
+export JAS_NEW_VOL_GRP='vg01'
+sudo vgcreate ${JAS_NEW_VOL_GRP} ${JAS_NEW_DEVICE}
+sudo pvs
+sudo vgs
+```
+
+Create a logical volume using some but not all of the space in the new volume group. The remaing space can hold another logical volume, or the first one can be expanded latter.
+
+```zsh
+export JAS_NEW_LOGICAL_VOL=lv_postgres
+export JAS_NEW_LV_SIZE=250G
+sudo lvcreate -n ${JAS_NEW_LOGICAL_VOL} -L ${JAS_NEW_LV_SIZE} ${JAS_NEW_VOL_GRP}
+```
+
+Format the new logical volume with a file system. I prefer ext4 at this time.
+
+```
+sudo mkfs.ext4 /dev/${JAS_NEW_VOL_GRP}/${JAS_NEW_LOGICAL_VOL}
+```
+
+Create the mount point and mount the volume;
+
+```
+sudo mkdir -p /mnt/postgres
+sudo mount /dev/${JAS_NEW_VOL_GRP}/${JAS_NEW_LOGICAL_VOL} /mnt/postgres
+df -hT /mnt/postgres
+```
+
+Make the mount persistent by adding it to fstab. Use the path rather than the UUID since it is clearer and does not change.
+
+```
+sudo echo "/dev/${JAS_NEW_VOL_GRP}/${JAS_NEW_LOGICAL_VOL} /mnt/postgres ext4 defaults 0 0" >>/etc/fstab
+cat /etc/fstab
+```
+
+#   ---   EOD   ---
 
 
 

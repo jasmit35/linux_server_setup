@@ -2,8 +2,9 @@
 
 #  hosts = 'babyblue01'
 #  hosts = 'babyblue02'
-hosts = 'babyblue03'
+#  hosts = 'babyblue03'
 #  hosts = 'babyblue04'
 #  hosts = 'meraki'
 #  hosts = 'prod_swarm'
+hosts = 'test_swarm'
 

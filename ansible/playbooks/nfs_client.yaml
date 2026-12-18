@@ -1,5 +1,4 @@
 ---
-
 - name: Set up the server with an NFS connection to Synology
   become: true
   gather_facts: true
@@ -12,7 +11,7 @@
 
   tasks:
 
-  - name: Mount NFS Share
+  - name: NFS Share is mounted
     ansible.posix.mount:
       src: 192.168.1.50:/volume4/NFSStorage
       path: /mnt/nfs_storage
@@ -20,9 +19,24 @@
       opts: rw,nconnect=16,nfsvers=3,tcp,hard,intr,timeo=600,retrans=2,rsize=524288,wsize=524288
       state: mounted
 
-  - name: Configure automount for NFS
-    lineinfile:
-      path: /etc/auto_master
-      line: "/mnt/nfs_storage /etc/auto.nfs"
+  #  - name: Configure automount for NFS
+  #    lineinfile:
+  #      path: /etc/auto_master
+  #      line: "/mnt/nfs_storage /etc/auto.nfs"
+
+  - name: resolved drop-in directory exists
+    ansible.builtin.file:
+      path: /etc/auto.master.d
+      state: directory
+      mode: "0755"
+
+  - name: Ensure NFS start entry exist 
+    ansible.builtin.copy:
+      content: |
+        /mnt/nfs_storage /etc/auto.nfs
+      dest: /etc/auto.master.d/99-synology-nfs
+      owner: root
+      group: root
+      mode: "0644"
 
 ...
