@@ -2,8 +2,6 @@
     
 ## Bugs
 
-
-
 ## Enhancements
 
 * Create a "build Ansible controller" module.
@@ -16,8 +14,6 @@
 
 - 26.1.1.0
 
-  [] Add a "firewall_user" role the will install and configure UFW.
+  [] Add a "firewall_user" role thet will install and configure UFW.
+  
   [] Add ZSH to the installed packages.
-
-
-

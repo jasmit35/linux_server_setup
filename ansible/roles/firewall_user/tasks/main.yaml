@@ -1,0 +1,23 @@
+---
+# roles/firewall_user/tasks/main.yaml
+
+# Ensure that the firewall is configured correctly with the specified open ports  
+
+- name: UFW package is installed
+  ansible.builtin.package:
+    name: ufw
+    state: present
+
+- name: Firewall allows SSH BEFORE enabling it
+  community.general.ufw:
+    rule: allow
+    port: "{{ item }}"
+    proto: tcp
+  loop: "{{ open_ports }}"
+
+- name: Firewall is enabled, default-deny incomming
+  community.general.ufw:
+    state: enabled
+    policy: deny
+    direction: incoming
+...

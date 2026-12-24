@@ -1,8 +1,19 @@
 ################################################################################
-#  Makefile for linux_server_setup/ansible
+#  Makefile for linux_server_setup
 #
-#  Setup
-include Makefile_env
+include Makefile_hosts
+
+PHONEY = *
+
+#-------------------------------------------------------------------------------
+
+my_ansible: ## Run all Ansible playbooks and roles for the specified hosts
+	ansible-playbook ansible/playbooks/my_ansible.yaml -e HOSTS=${hosts}
+
+#-------------------------------------------------------------------------------
+
+firewall_user: ## Run ...
+	ansible ${hosts} -m include_role -a name=ansible/roles/firewall_user 
 
 #-------------------------------------------------------------------------------
 

@@ -1,0 +1,38 @@
+---
+# roles/common/tasks/main.yaml
+
+- name: Common packages are installed
+  ansible.builtin.package:
+    name: "{{ item }}" 
+    state: present
+  loop: "{{ common_packages }}"
+
+- name: Our standard /etc/hosts file
+  ansible.builtin.template:
+      backup: true
+      src:    ../templates/etc_hosts.j2
+      dest:   /etc/hosts
+      owner:  root
+      group:  root
+      mode:   0644
+
+- name: Timezone set
+  community.general.timezone:
+    name: "{{ common_timezone }}"
+
+- name: Unattended-upgrades installed
+  ansible.builtin.apt:
+    name: unattended-upgrades
+    state: present
+
+- name: Automatic security updates enabled
+  ansible.builtin.copy:
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    owner: root
+    group: root
+    mode: "0644"      
+
+... 

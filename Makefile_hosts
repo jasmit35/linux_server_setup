@@ -1,0 +1,36 @@
+#
+#  This file contains all possible 'hosts' values that can be used by the Makefile.
+#  They are all either host or group names.
+#  They should all match an entry in the 'hosts' inventory file.
+#  Only one 'hosts' value should be uncommented at a time.
+#
+
+#  hosts = 'all'
+
+# ---  Environment type groups   ----------
+
+#  hosts =   'devl_grp'
+#  hosts =   'test_grp'
+#  hosts =   'prod_grp'
+
+# ---  Swarm clusters   -------------------
+
+#  hosts = 'devl_swarm'
+#  hosts = 'test_swarm'
+#  hosts = 'prod_swarm'
+
+# ---  Project groups   -------------------
+
+hosts = 'test_grp'
+#  hosts = 'lss_test_grp'
+
+# ---  Individual servers   ---------------
+
+#  hosts = 'babyblue01'
+#  hosts = 'babyblue02'
+#  hosts = 'babyblue03'
+#  hosts = 'babyblue04'
+#  hosts = "independence"
+#  hosts = 'meraki'
+
+#   ---   EOD   ---

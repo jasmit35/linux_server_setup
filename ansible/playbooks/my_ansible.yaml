@@ -1,0 +1,17 @@
+---
+#  all_ansible.yaml
+#  Run the pieces of this project where we need them
+
+- name: Base configuration for every machine
+  hosts: '{{ HOSTS }}'
+  become: true
+  gather_facts: false
+  roles:
+    - common
+    - firewall_user
+
+
+#  Example:
+#  ansible work_it.yaml
+
+...
